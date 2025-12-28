@@ -1,0 +1,22 @@
+// SCSS được inject trực tiếp vào <style> tag
+$accent-color: #ff6b6b;
+$border: 2px solid $accent-color;
+
+.raw-demo {
+  padding: 1.5rem;
+  border: $border;
+  border-radius: 8px;
+  background-color: rgba($accent-color, 0.1);
+  
+  &-title {
+    color: $accent-color;
+    font-weight: bold;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  &-content {
+    color: #333;
+    font-size: 0.9rem;
+  }
+}

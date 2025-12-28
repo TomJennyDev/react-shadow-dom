@@ -1,0 +1,36 @@
+// SCSS Demo with variables and nesting
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$border-radius: 12px;
+$spacing: 1rem;
+
+.scss-demo {
+  padding: $spacing * 2;
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  border-radius: $border-radius;
+  color: white;
+  
+  &-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: $spacing;
+  }
+  
+  &-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    
+    p {
+      margin-bottom: $spacing * 0.5;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  
+  &:hover {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+  }
+}

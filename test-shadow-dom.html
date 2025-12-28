@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Shadow DOM Isolation</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .test-section { margin: 20px 0; padding: 20px; border: 2px solid #ccc; }
+    h2 { color: #333; }
+  </style>
+</head>
+<body>
+  <h1>Shadow DOM Isolation Test</h1>
+  
+  <div class="test-section">
+    <h2>Instructions to Verify:</h2>
+    <ol>
+      <li>Open DevTools (F12)</li>
+      <li>In the Elements/Inspector tab, look for elements with <code>#shadow-root</code></li>
+      <li>Expand the shadow roots to see the isolated content</li>
+      <li>Check that:
+        <ul>
+          <li>Main content has its own #shadow-root</li>
+          <li>TailwindCard has its own #shadow-root with Tailwind CSS</li>
+          <li>MantineCard has its own #shadow-root with Mantine CSS</li>
+          <li>Bootstrap styles only affect Header & Sidebar (not in shadow DOM)</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="test-section">
+    <h2>Expected Shadow DOM Structure:</h2>
+    <pre>
+&lt;div&gt; (Root App)
+  &lt;header&gt; Bootstrap Header (global CSS)
+  &lt;div&gt; Layout Container
+    &lt;aside&gt; Bootstrap Sidebar (global CSS)
+    &lt;main&gt;
+      &lt;div&gt; Shadow Host
+        #shadow-root (Main Content - isolated)
+          &lt;div&gt; Content Container
+            &lt;h1&gt; Shadow DOM Demo
+            ...
+            &lt;div&gt; Tailwind Host
+              #shadow-root (Tailwind - isolated)
+                &lt;link&gt; Tailwind CSS
+                &lt;div&gt; Tailwind Card Content
+            &lt;div&gt; Mantine Host
+              #shadow-root (Mantine - isolated)
+                &lt;link&gt; Mantine CSS
+                &lt;div&gt; Mantine Card Content
+    </pre>
+  </div>
+
+  <div class="test-section">
+    <h2>How to Test CSS Isolation:</h2>
+    <ol>
+      <li>Try adding Bootstrap classes to elements inside Shadow DOM - they won't work</li>
+      <li>Check computed styles in DevTools - Shadow DOM elements don't inherit global styles</li>
+      <li>Tailwind classes only work inside Tailwind's Shadow DOM</li>
+      <li>Mantine components only styled inside Mantine's Shadow DOM</li>
+    </ol>
+  </div>
+
+  <script>
+    // Simple demo
+    console.log('%c=== Shadow DOM Test ===', 'color: blue; font-size: 16px; font-weight: bold;');
+    console.log('Open your React app and inspect the DOM structure');
+    console.log('Look for #shadow-root elements in the DOM tree');
+    console.log('Each #shadow-root represents an isolated CSS scope');
+  </script>
+</body>
+</html>
